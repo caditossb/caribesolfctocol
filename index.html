@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Air‑e — Portal de Pagos y Facturación</title>
+  <meta name="description" content="Consulta y paga tu factura de energía de forma rápida y segura. Paga con PSE, QR, tarjetas o en puntos autorizados.">
+  <style>
+    :root{
+      --accent:#0b74de;
+      --dark:#0f1724;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f4f6fb;
+      --glass: rgba(255,255,255,0.6);
+      --success: #16a34a;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#ffffff);color:var(--dark);-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none}
+    .cta{display:inline-block;padding:10px 16px;background:var(--accent);color:#fff;border-radius:10px;text-decoration:none;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:18px}
+    .hero h1{font-size:28px;margin:0 0 10px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .actions{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:10px;border:1px solid transparent;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-outline{background:transparent;border-color:rgba(15,23,36,0.06)}
+
+    /* Card */
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);padding:16px}
+    .invoice-quick{display:flex;flex-direction:column;gap:8px}
+    .invoice-row{display:flex;justify-content:space-between;align-items:center}
+    .small{font-size:13px;color:var(--muted)}
+    .big{font-size:20px;font-weight:700}
+
+    /* features */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .feature{padding:14px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(15,23,36,0.04)}
+
+    /* testimonials */
+    .testimonials{margin-top:26px}
+    .test-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .quote{padding:14px;border-radius:10px;background:#fff;border-left:4px solid rgba(11,116,222,0.08)}
+    .quote .name{font-weight:700}
+    .badge{display:inline-block;padding:6px 8px;border-radius:999px;background:var(--glass);font-size:13px}
+
+    /* faq */
+    .faq{margin-top:26px}
+    details{background:#fff;border-radius:10px;padding:12px;margin-bottom:8px}
+
+    footer{margin-top:36px;padding:20px 0;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .test-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .flex{display:flex}
+    .center{align-items:center}
+    .gap{gap:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AIR-E</div>
+        <div>
+          <div style="font-weight:800">AIR-E</div>
+          <div class="muted" style="font-size:13px">Portal de pagos y facturación</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#clientes">Reseñas</a>
+        <a href="#soporte">Soporte</a>
+        <a class="cta" href="#pagar">Pagar ahora</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div>
+          <h1>Consulta y paga tu factura de energía de forma rápida y segura</h1>
+          <p>Visualiza tu consumo, descarga tu factura y paga con PSE, QR, tarjeta o en puntos autorizados — todo desde un mismo portal.</p>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="document.getElementById('pagar').scrollIntoView({behavior:'smooth'})">Pagar ahora</button>
+          </div>
+
+          <div class="grid" style="margin-top:20px">
+            <div class="feature">
+              <strong>Pagos seguros</strong>
+              <div class="small">PSE, tarjetas, QR y puntos autorizados.</div>
+            </div>
+            <div class="feature">
+              <strong>Historial completo</strong>
+              <div class="small">Descarga facturas y revisa tus pagos anteriores.</div>
+            </div>
+            <div class="feature">
+              <strong>Alertas de vencimiento</strong>
+              <div class="small">Recibe notificaciones por correo o SMS.</div>
+            </div>
+          </div>
+        </div>
+<!-- Eliminar este bloque para ocultar la factura rápida
+<aside class="card" aria-label="Consulta rápida de factura">
+  ...
+</aside>
+-->
+      </section>
+
+<section class="testimonials" id="clientes">
+  <h3 style="margin-top:24px">Reseñas de clientes</h3>
+  <p class="muted">Opiniones reales de clientes satisfechos con nuestro portal de pagos.</p>
+
+  <div class="test-grid" style="margin-top:12px">
+    <div class="quote card">
+      <div class="badge">Facebook</div>
+      <p style="margin:10px 0">“Pagué mi factura en segundos, sin salir de casa. Muy fácil y seguro.”</p>
+      <div class="name">— Laura M.</div>
+      <div class="small muted">Respuesta: ¡Gracias! Nos alegra que la experiencia de pago haya sido rápida y confiable.</div>
+    </div>
+
+    <div class="quote card">
+      <div class="badge">Twitter</div>
+      <p style="margin:10px 0">“Me encanta que puedo pagar desde el celular y recibir el comprobante al instante.”</p>
+      <div class="name">— Andrés G.</div>
+      <div class="small muted">Respuesta: Nos esforzamos para que el proceso sea ágil y cómodo para todos.</div>
+    </div>
+
+    <div class="quote card">
+      <div class="badge">App Store</div>
+      <p style="margin:10px 0">“La app es intuitiva, el pago es rápido y puedo revisar mi historial fácilmente.”</p>
+      <div class="name">— María P.</div>
+      <div class="small muted">Respuesta: ¡Gracias! Seguiremos mejorando para ofrecerte más comodidad.</div>
+    </div>
+
+    <div class="quote card">
+      <div class="badge">Reseña</div>
+      <p style="margin:10px 0">“Recibo alertas de vencimiento y nunca se me pasa la fecha de pago. Excelente servicio.”</p>
+      <div class="name">— Carlos J.</div>
+      <div class="small muted">Respuesta: Nos alegra que nuestras alertas te ayuden a mantener tus pagos al día.</div>
+    </div>
+  </div>
+</section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div>
+          <strong>Air‑e</strong>
+          <div class="muted">Atención al cliente: 018000 123 456 • soporte@air-e.com</div>
+        </div>
+        <div class="muted">© Air‑e • Portal de pagos — 2025</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Payment modal (simulado) -->
+  <div id="paymentModal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);padding:20px">
+    <div style="max-width:520px;width:100%">
+      <div class="card">
+        <h3>Pagar factura</h3>
+        <p class="muted">Total: <strong>$ 258.420</strong></p>
+        <label class="small muted">Método de pago</label>
+        <select id="metodo" style="width:100%;padding:10px;border-radius:8px;margin-top:6px">
+          <option>PSE</option>
+          <option>Tarjeta</option>
+          <option>QR</option>
+          <option>Corresponsal (Efecty)</option>
+        </select>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-primary" onclick="procesarPago()">Confirmar pago</button>
+          <button class="btn" onclick="closePaymentModal()">Cancelar</button>
+        </div>
+        <div id="payStatus" style="margin-top:10px;font-size:13px;color:var(--muted)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function buscarFactura(){
+      const doc = document.getElementById('doc').value.trim();
+      if(!doc){alert('Ingresa tu número de contrato o documento');return}
+      // simulación - en una integración real harías fetch a la API
+      alert('Búsqueda simulada: factura encontrada para ' + doc);
+      document.getElementById('pagar').scrollIntoView({behavior:'smooth'});
+    }
+
+    function openPaymentModal(){
+      document.getElementById('paymentModal').style.display = 'flex';
+      document.getElementById('payStatus').textContent = '';
+    }
+    function closePaymentModal(){
+      document.getElementById('paymentModal').style.display = 'none';
+    }
+    function procesarPago(){
+      const metodo = document.getElementById('metodo').value;
+      const status = document.getElementById('payStatus');
+      status.textContent = 'Procesando pago por ' + metodo + '...';
+      setTimeout(()=>{
+        status.textContent = 'Pago exitoso. Comprobante enviado a tu correo (simulado).';
+        status.style.color = 'var(--success)';
+      },1400);
+    }
+
+    // Añadir punto de anclaje para boton pagar
+    const pagarAnchor = document.createElement('div');
+    pagarAnchor.id = 'pagar';
+    document.body.appendChild(pagarAnchor);
+  </script>
+</body>
+</html>
